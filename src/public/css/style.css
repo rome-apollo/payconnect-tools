@@ -1,0 +1,448 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --bg:        #0b0f14;
+    --surface:   #111820;
+    --border:    #1e2d3d;
+    --accent:    #00c6ff;
+    --accent2:   #0072ff;
+    --green:     #00e676;
+    --red:       #ff4f4f;
+    --yellow:    #ffd740;
+    --text:      #cdd9e5;
+    --muted:     #4d6177;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --font-sans: 'IBM Plex Sans', sans-serif;
+        
+    --cd-ok:     var(--green);              /* #00e676 */
+    --cd-warn:   var(--yellow);             /* #ffd740 */
+    --cd-danger: var(--red);                /* #ff4f4f */
+    --cd-track:  rgba(255, 255, 255, .06);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* ── top bar ─────────────────────────────────────── */
+header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 32px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.logo-icon {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    border-radius: 6px;
+    display: grid; place-items: center;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 14px;
+    color: #fff;
+    flex-shrink: 0;
+}
+.rancher-logo{
+    width: 45px; height: 45px;
+    border-radius: 6px;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+    filter: contrast(50%);
+}
+header h1 {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: #fff;
+}
+header span {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+}
+
+/* ── namespace selector ──────────────────────────── */
+.ns-selector {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.ns-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+}
+.ns-dropdown-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.ns-select {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 5px 28px 5px 12px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--accent);
+    background: rgba(0,198,255,.07);
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%234d6177'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    transition: border-color .2s, background .2s;
+}
+.ns-select:focus,
+.ns-select:hover {
+    border-color: var(--accent);
+    background-color: rgba(0,198,255,.12);
+}
+.ns-select option {
+    background: var(--surface);
+    color: var(--text);
+}
+.ns-path-badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    padding: 3px 9px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: rgba(255,255,255,.03);
+    white-space: nowrap;
+    transition: opacity .2s;
+}
+
+/* ── main layout ─────────────────────────────────── */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 36px 32px;
+}
+
+/* ── controls bar ────────────────────────────────── */
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+    margin-bottom: 28px;
+}
+.controls label {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    white-space: nowrap;
+}
+
+.button-control{
+    display: flex;
+    justify-content: space-between;
+    align-self: flex-end;
+    align-items: center;
+    gap: 16px;
+}
+
+.since-input {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 8px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    width: 90px;
+    outline: none;
+    transition: border-color .2s;
+}
+.since-input:focus { border-color: var(--accent); }
+
+.refresh-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 18px;
+    background: rgba(0,198,255,.1);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .2s, transform .1s;
+    margin-left: auto;
+}
+.refresh-btn:hover { background: rgba(0,198,255,.2); }
+.refresh-btn:active { transform: scale(.97); }
+.refresh-btn svg { width:14px; height:14px; }
+
+/* ── status / error strip ────────────────────────── */
+.status-strip {
+    display: none;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 10px 16px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+.status-strip.info  { background: rgba(0,198,255,.08); border: 1px solid rgba(0,198,255,.3); color: var(--accent); display: block; }
+.status-strip.error { background: rgba(255,79,79,.08);  border: 1px solid rgba(255,79,79,.3);  color: var(--red);    display: block; }
+
+/* ── pod table ───────────────────────────────────── */
+.table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+thead {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+thead th {
+    text-align: left;
+    padding: 11px 16px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background .15s;
+}
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: rgba(255,255,255,.03); }
+
+td { padding: 13px 16px; vertical-align: middle; }
+
+.pod-name { color: #fff; font-weight: 500; }
+
+.badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+}
+.badge-running  { background: rgba(0,230,118,.12); color: var(--green);  border: 1px solid rgba(0,230,118,.3); }
+.badge-pending  { background: rgba(255,215,64,.12); color: var(--yellow); border: 1px solid rgba(255,215,64,.3); }
+.badge-failed   { background: rgba(255,79,79,.12);  color: var(--red);    border: 1px solid rgba(255,79,79,.3); }
+.badge-creating   { background: rgba(3, 116, 160, 0.12); color: var(--accent);  border: 1px solid var(--accent2) }
+.badge-terminating   { background: rgba(255,215,64,.12);  color: var(--yellow);    border: 1px solid rgba(255,215,64,.3); }
+.badge-unknown  { background: rgba(77,97,119,.15);  color: var(--muted);  border: 1px solid var(--border); }
+
+
+.actions-cell{
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    width: 50px;
+}
+
+.dl-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    cursor: pointer;
+    transition: border-color .2s, color .2s, background .2s;
+    white-space: nowrap;
+}
+.dl-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,198,255,.06);
+}
+.dl-btn:active { transform: scale(.97); }
+.dl-btn.loading { opacity: .6; pointer-events: none; }
+.dl-btn svg { width:13px; height:13px; flex-shrink:0; }
+
+/* ── empty / skeleton ────────────────────────────── */
+.empty {
+    padding: 56px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    font-family: var(--font-mono);
+}
+
+.skeleton-row td {
+    padding: 14px 16px;
+}
+.skel {
+    height: 14px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--surface) 25%, #1a2535 50%, var(--surface) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+
+
+/* ── Shared icon button ──────────────────────────── */
+.icon-btn {
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  width:           26px;
+  height:          26px;
+  padding:         0;
+  border:          none;
+  border-radius:   6px;
+  background:      transparent;
+  color:           var(--muted);
+  cursor:          pointer;
+  flex-shrink:     0;
+  transition:      color .15s, background .15s, transform .12s;
+}
+.icon-btn svg {
+  width:          14px;
+  height:         14px;
+  pointer-events: none;
+}
+.icon-btn:hover {
+  color:      var(--text);
+  background: rgba(255, 255, 255, .05);
+  transform:  scale(1.1);
+}
+.icon-btn:active { transform: scale(.93); }
+
+/* ── Password cell ───────────────────────────────── */
+.pw-cell {
+  display:     flex;
+  align-items: center;
+  gap:         6px;
+}
+.pw-text {
+  font-family:    var(--font-mono);
+  font-size:      13px;
+  letter-spacing: .04em;
+  color:          var(--muted);
+}
+
+/* Eye icon inherits --muted; on hover goes --accent */
+.pw-toggle:hover { color: var(--accent); }
+
+/* ── OTP cell ────────────────────────────────────── */
+.otp-cell {
+  display:     flex;
+  align-items: center;
+  gap:         8px;
+}
+.otp-val {
+  font-family:    var(--font-mono);
+  font-size:      13px;
+  font-weight:    600;
+  letter-spacing: .14em;
+  color:          var(--text);
+}
+
+/* Copy button — idle */
+.copy-btn { color: var(--muted); }
+.copy-btn:hover { color: var(--accent); background: rgba(0, 198, 255, .08); }
+
+.copy-btn .icon-check { display: none; }
+.copy-btn .icon-copy  { display: block; }
+
+/* Copy button — success state */
+.copy-btn.copied {
+  color: var(--green);
+  background: rgba(0, 230, 118, .08);
+  pointer-events: none;
+}
+.copy-btn.copied .icon-check { display: block; }
+.copy-btn.copied .icon-copy  { display: none; }
+
+.copy-btn.copied svg {
+  animation: otp-pop .22s ease;
+}
+@keyframes otp-pop {
+  0%   { transform: scale(.65); }
+  65%  { transform: scale(1.2);  }
+  100% { transform: scale(1);    }
+}
+
+/* ── Countdown ring cell ─────────────────────────── */
+.cd-wrap {
+  display:     inline-flex;
+  align-items: center;
+  gap:         7px;
+  white-space: nowrap;
+}
+
+/* SVG ring — rotated so stroke starts at 12 o'clock */
+.cd-ring {
+  width:       22px;
+  height:      22px;
+  flex-shrink: 0;
+  transform:   rotate(-90deg);
+}
+
+.cd-ring .track-bg {
+  fill:         none;
+  stroke:       var(--cd-track);
+  stroke-width: 2.6;
+}
+
+.cd-ring .track-fg {
+  fill:              none;
+  stroke:            var(--cd-ok);
+  stroke-width:      2.6;
+  stroke-linecap:    round;
+  stroke-dasharray:  62.83;   /* 2π × r(10) */
+  stroke-dashoffset: 62.83;   /* JS animates this */
+  transition:        stroke-dashoffset .9s linear,
+                     stroke           .35s ease;
+}
+
+/* Numeric seconds label */
+.cd-label {
+  font-family: var(--font-mono);
+  font-size:   12px;
+  font-weight: 600;
+  min-width:   16px;
+  text-align:  right;
+  color:       var(--text);
+}
+
+/* "/30s" denominator */
+.cd-total {
+  font-family: var(--font-mono);
+  font-size:   11px;
+  color:       var(--muted);
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FastSwitch · Log Puller</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="frontend/style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo-icon">P</div>
+  <div>
+    <h1>Payconnect</h1>
+    <span>Rancher · Log Downloader</span>
+  </div>
+
+  <div class="ns-selector">
+    <label for="namespaces" class="ns-label">Namespace</label>
+    <div class="ns-dropdown-wrap">
+      <select id="namespaces" class="ns-select" onchange="onNamespaceChange()">
+        <!-- populated dynamically by script.js -->
+      </select>
+      <span id="ns-path-badge" class="ns-path-badge"></span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <div class="controls">
+    <label for="since">Since</label>
+    <input id="since" class="since-input" type="text" value="15m" placeholder="15m / 1h" />
+    <span style="font-size:11px; color:var(--muted); font-family:var(--font-mono);">(5m · 1h · 2h …)</span>
+    <button class="refresh-btn" onclick="loadPods()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+      </svg>
+      Refresh Pods
+    </button>
+  </div>
+
+  <div id="strip" class="status-strip"></div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Pod Name</th>
+          <th>Ready</th>
+          <th>Status</th>
+          <th>Restarts</th>
+          <th>Age</th>
+          <th>Logs</th>
+        </tr>
+      </thead>
+      <tbody id="tbody">
+        <tr class="skeleton-row"><td><div class="skel" style="width:240px"></div></td><td><div class="skel" style="width:40px"></div></td><td><div class="skel" style="width:70px"></div></td><td><div class="skel" style="width:30px"></div></td><td><div class="skel" style="width:50px"></div></td><td><div class="skel" style="width:90px"></div></td></tr>
+        <tr class="skeleton-row"><td><div class="skel" style="width:200px"></div></td><td><div class="skel" style="width:40px"></div></td><td><div class="skel" style="width:70px"></div></td><td><div class="skel" style="width:30px"></div></td><td><div class="skel" style="width:50px"></div></td><td><div class="skel" style="width:90px"></div></td></tr>
+        <tr class="skeleton-row"><td><div class="skel" style="width:220px"></div></td><td><div class="skel" style="width:40px"></div></td><td><div class="skel" style="width:70px"></div></td><td><div class="skel" style="width:30px"></div></td><td><div class="skel" style="width:50px"></div></td><td><div class="skel" style="width:90px"></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<script src="frontend/script.js"></script>
+</body>
+</html>

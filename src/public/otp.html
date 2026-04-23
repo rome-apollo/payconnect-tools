@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payconnect Authenticator</title>
+  <link rel="icon" type="image/x-icon" href="./assets/Rancher.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<header>
+  <!-- <div class="logo-icon">P</div> -->
+  <img class="rancher-logo" src="./assets/Rancher.svg" alt="Rancher Logo" >
+  <div>
+    <h1>Payconnect | Authenticator</h1>
+    <span>Keycloak · 2FA Authenticator</span>
+  </div>
+<!-- 
+  <div class="ns-selector">
+    <label for="namespaces" class="ns-label">Namespace</label>
+    <div class="ns-dropdown-wrap">
+      <select id="namespaces" class="ns-select" onchange="onNamespaceChange()">
+      </select>
+      <span id="ns-path-badge" class="ns-path-badge"></span>
+    </div>
+  </div> -->
+</header>
+
+<main>
+
+  <div class="controls">
+    <div class="time-control">  </div>
+    <!-- <label for="since">Since</label>
+    <input id="since" class="since-input" type="text" value="15m" placeholder="15m / 1h" />
+    <span style="font-size:11px; color:var(--muted); font-family:var(--font-mono);">(5m · 1h · 2h …)</span> -->
+    <div class="button-control">  
+      <button class="refresh-btn" onclick="window.location.href='/'">« Logs</button>
+      <button id="refresh-btn" class="refresh-btn" onclick="fetchOTP()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+        </svg>
+        Refresh
+      </button>
+    </div>
+  </div>
+
+  <div id="strip" class="status-strip"></div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Username</th>
+          <th>Password</th>
+          <th>App</th>
+          <th>Interval</th>
+          <th>OTP</th>
+        </tr>
+      </thead>
+      <tbody id="tbody">
+        <tr class="skeleton-row">
+          <td><div class="skel" style="width:240px"></div></td>
+          <td><div class="skel" style="width:40px"></div></td>
+          <td><div class="skel" style="width:70px"></div></td>
+          <td><div class="skel" style="width:70px"></div></td>
+          <td><div class="skel" id="otp" style="width:30px"></div></td>
+          <!-- <td><div class="skel" style="width:50px"></div></td> -->
+          <!-- <td><div class="skel" style="width:90px"></div></td> -->
+        </tr>
+        <tr class="skeleton-row">
+          <td><div class="skel" style="width:200px"></div></td>
+          <td><div class="skel" style="width:40px"></div></td>
+          <td><div class="skel" style="width:70px"></div></td>
+          <td><div class="skel" style="width:70px"></div></td>
+          <td><div class="skel" id="otp" style="width:30px"></div></td>
+          <!-- <td><div class="skel" style="width:50px"></div></td> -->
+          <!-- <td><div class="skel" style="width:90px"></div></td> -->
+        </tr>
+        <tr class="skeleton-row">
+          <td><div class="skel" style="width:220px"></div></td>
+          <td><div class="skel" style="width:40px"></div></td>
+          <td><div class="skel" style="width:70px"></div></td>
+          <td><div class="skel" style="width:70px"></div></td>
+          <td><div class="skel" id="otp" style="width:30px"></div></td>
+          <!-- <td><div class="skel" style="width:50px"></div></td> -->
+          <!-- <td><div class="skel" style="width:90px"></div></td> -->
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+<script src="./js/otp.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+src/data/account*.js
+kube-config/
+src/server-test.js
+src/payconnect-logs/payconnect/prod/*.txt
+src/payconnect-logs/payconnect/test/*.txt
+src/payconnect-logs/payconnect/sandbox/*.txt
+src/payconnect-logs/payconnect/sandbox/*.txt
+src/payconnect-logs/payconnect/rbgi/sandbox/*.txt
+src/payconnect-logs/rbgi/test/*.txt
