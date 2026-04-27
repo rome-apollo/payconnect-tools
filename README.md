@@ -1,16 +1,28 @@
 # Payconnect 3
 
+This is a Node.js application that provides utility tools for managing and supporting Payconnect operations.
+
+## Uses
+
+- Node.js `child_process` used to execute `kubectl` commands.
+- kubectl Commands:  
+- get pod, logs, exec - cat (to read the switch.log comms)
+
 ## Available Tools
 
 - **2FA Authenticator**  
   Tool used for generating or managing two-factor OTP codes.
     ![2FA Authenticator Screenshot](screenshots/2fa-authenticator.png)
 
-- **Rancher Logs Downloader**  
+- **Kubernetes Logs Downloader**  
   Utility for downloading logs from Rancher environments for troubleshooting and monitoring.
 
     ![2FA Authenticator Screenshot](screenshots/pods.png)
 
+
+## Prerequisites
+1. Install Node Js.
+2. Install Kubectl.
 
 ## How To Use
 
@@ -35,14 +47,50 @@
    npm install or npm i
    ```
    
-4. Run the project:
+4. Create account.js file inside `'src/data/'` directory.
+   
+   ```bash
+   let payconnect = {
+        users: [{
+            username: 'payconnect-user',
+            password: 'password',
+            app: 'Payconnect 3',
+            secret_key: 'YOUR_ACCOUNT_SECREY_KEY_HERE',
+            interval: 60,
+            environment: ['sbx']
+        },{
+            username: 'payconnect-user',
+            password: 'password',
+            app: 'Payconnect 3',
+            secret_key: 'YOUR_ACCOUNT_SECREY_KEY_HERE',
+            interval: 30,
+            environment: ['sbx']
+        }]
+    } 
+
+    export default payconnect
+   ```
+   
+5. Setup Kube Config. Kube config files are untracked for security purposes.
+    Create a directory named `kube-config/` inside the `src/` folder,. Download the kubeconfig files from your Rancher accounts, then rename them as follows:
+
+    > Note: These configs can be downloaded or copied from your Rancher accounts. 
+   
+   ```bash
+    kube-config/kubeconfig-rbgi-sbx.txt (AM1 AKS)
+    kube-config/kubeconfig-rbgi-text.txt (AM1 AKS)
+    kube-config/kubeconfig-sbx.txt (VM2 AKS)
+    kube-config/kubeconfig-test.txt (AM1 SBX AKS)
+   ```
+
+6. Run the project:
     
    ```bash
    cd src
    node server or npm run start
    ```
 
-5. Open the browser and go to localhost:4000
+7. Open the browser and go to localhost:4000
     
    ```bash
    http://localhost:4000/ or http://127.0.0.1:4000/
