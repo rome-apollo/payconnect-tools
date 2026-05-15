@@ -1,4 +1,4 @@
-# Payconnect 3 QA Tools
+# Payconnect QA Tools
 
 This is a Node.js application that provides utility tools for managing and supporting Payconnect operations.
 
@@ -24,7 +24,37 @@ This is a Node.js application that provides utility tools for managing and suppo
 1. Install Node Js.
 2. Install Kubectl.
 
-## How to Use
+## Node Js Installation
+1. Download Link: https://nodejs.org/en/download
+2. Verify Installation
+   ```
+   node --version or node -v
+   ```
+
+## Kubectl Installation
+1. Open the command prompt and run 
+
+   ```c
+   curl.exe -LO "https://dl.k8s.io/release/v1.32.0/bin/windows/amd64/kubectl.exe"
+   ```
+
+2. Download the kubectl checksum file
+
+   ```c
+   curl.exe -LO "https://dl.k8s.io/v1.32.0/bin/windows/amd64/kubectl.exe.sha256"
+   ```
+3. Verify the checksum file
+
+   ```c
+   CertUtil -hashfile kubectl.exe SHA256
+   ```
+4. Verify installation.
+
+   ```c
+   kubectl version
+   ```
+
+## Project Setup
 
 1. Open or create a new directory:
 
@@ -70,13 +100,6 @@ This is a Node.js application that provides utility tools for managing and suppo
             app: 'Payconnect 3',
             secret_key: 'YOUR_ACCOUNT_SECREY_KEY_HERE',
             interval: 60,
-            environment: ['sbx']
-        },{
-            username: 'payconnect-user',
-            password: 'password',
-            app: 'Payconnect 3',
-            secret_key: 'YOUR_ACCOUNT_SECREY_KEY_HERE',
-            interval: 30,
             environment: ['sbx']
         }]
     } 
