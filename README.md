@@ -1,4 +1,4 @@
-# Payconnect 3
+# Payconnect 3 QA Tools
 
 This is a Node.js application that provides utility tools for managing and supporting Payconnect operations.
 
@@ -6,12 +6,12 @@ This is a Node.js application that provides utility tools for managing and suppo
 
 - Node.js `child_process` used to execute `kubectl` commands.
 - kubectl Commands:  
-- get pod, logs, exec - cat (to read the switch.log comms)
+- get pod, logs, exec - cat  `(to read the switch.log comms)`
 
 ## Available Tools
 
 - **2FA Authenticator**  
-  Tool used for generating or managing two-factor OTP codes.
+  Tool used for generating two-factor OTP codes.
     ![2FA Authenticator Screenshot](screenshots/2fa-authenticator.png)
 
 - **Kubernetes Logs Downloader**  
@@ -29,7 +29,7 @@ This is a Node.js application that provides utility tools for managing and suppo
 1. Open or create a new directory:
    
    ```bash
-   mkdir <DIRECTORY>
+   mkdir <DIRECTORY> #create folder
    cd <DIRECTORY>
    ```
 
@@ -44,10 +44,10 @@ This is a Node.js application that provides utility tools for managing and suppo
 3. Install packages:
    
    ```bash
-   npm install or npm i
+   npm install || npm i
    ```
    
-4. Create account.js file inside `'src/data/'` directory.
+4. Create `account.js` file inside `'src/data/'` directory.
    
    ```bash
    let payconnect = {
@@ -77,17 +77,18 @@ This is a Node.js application that provides utility tools for managing and suppo
     > Note: These configs can be downloaded or copied from your Rancher accounts. 
    
    ```bash
-    kube-config/kubeconfig-rbgi-sbx.txt (AM1 AKS)
-    kube-config/kubeconfig-rbgi-text.txt (AM1 AKS)
-    kube-config/kubeconfig-sbx.txt (VM2 AKS)
-    kube-config/kubeconfig-test.txt (AM1 SBX AKS)
+    kube-config/am1-aks-sbx.txt #(Payconnect Test AM1-AKS, rancher-sbx)
+    kube-config/am1-aks.txt #(Payconnect RBGI Test & Sandbox AM1-ASK)
+    kube-config/vm2-aks.txt #(Payconnect Sandbox & Prod VM2-AKS)
    ```
 
 6. Run the project:
     
    ```bash
-   cd src
-   node server or npm run start
+   npm run start || node ./src/server.js
+   ```
+   ```bash
+   # OR -> Run the start.sh or start.bat files, it will execute the command above. :) 
    ```
 
 7. Open the browser and go to localhost:4000
