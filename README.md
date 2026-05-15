@@ -24,10 +24,10 @@ This is a Node.js application that provides utility tools for managing and suppo
 1. Install Node Js.
 2. Install Kubectl.
 
-## How To Use
+## How to Use
 
 1. Open or create a new directory:
-   
+
    ```bash
    mkdir <DIRECTORY> #create folder
    cd <DIRECTORY>
@@ -47,9 +47,22 @@ This is a Node.js application that provides utility tools for managing and suppo
    npm install || npm i
    ```
    
-4. Create `account.js` file inside `'src/data/'` directory.
+4. Setup Kube Config. Kube config files are untracked for security purposes.
+    Create a directory named `kube-config/` inside the `src/` folder,. Download the kubeconfig files from your Rancher accounts, then rename them as follows:
+
+    > Note: These configs can be downloaded or copied from your Rancher accounts. 
    
    ```bash
+    kube-config/am1-aks-sbx.txt #(Payconnect Test AM1-AKS, rancher-sbx)
+    kube-config/am1-aks.txt #(Payconnect RBGI Test & Sandbox AM1-ASK)
+    kube-config/vm2-aks.txt #(Payconnect Sandbox & Prod VM2-AKS)
+   ```
+
+## Authenticator Setup
+
+1. Create `account.js` file inside `'src/data/'` directory.
+   
+   ```bash c
    let payconnect = {
         users: [{
             username: 'payconnect-user',
@@ -70,19 +83,10 @@ This is a Node.js application that provides utility tools for managing and suppo
 
     export default payconnect
    ```
-   
-5. Setup Kube Config. Kube config files are untracked for security purposes.
-    Create a directory named `kube-config/` inside the `src/` folder,. Download the kubeconfig files from your Rancher accounts, then rename them as follows:
 
-    > Note: These configs can be downloaded or copied from your Rancher accounts. 
-   
-   ```bash
-    kube-config/am1-aks-sbx.txt #(Payconnect Test AM1-AKS, rancher-sbx)
-    kube-config/am1-aks.txt #(Payconnect RBGI Test & Sandbox AM1-ASK)
-    kube-config/vm2-aks.txt #(Payconnect Sandbox & Prod VM2-AKS)
-   ```
+## Run the project:
 
-6. Run the project:
+1. Execute this commands:
     
    ```bash
    npm run start || node ./src/server.js
@@ -91,9 +95,8 @@ This is a Node.js application that provides utility tools for managing and suppo
    # OR -> Run the start.sh or start.bat files, it will execute the command above. :) 
    ```
 
-7. Open the browser and go to localhost:4000
+2. Open the browser and go to:
     
    ```bash
    http://localhost:4000/ or http://127.0.0.1:4000/
    ```
-
