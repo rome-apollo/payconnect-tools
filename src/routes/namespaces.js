@@ -8,6 +8,7 @@ router.get('/', (_req, res) => {
     key,
     label: key,
     path: config.path,
+    url: config.url,
   }));
 
   res.json({ namespaces: list, default: DEFAULT_NS });
